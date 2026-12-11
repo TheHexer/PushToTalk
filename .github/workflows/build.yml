@@ -13,7 +13,7 @@ jobs:
       - name: Build
         run: |
           $proj = Get-ChildItem -Recurse -Filter "*PushToTalk*.csproj" | Select-Object -First 1
-          msbuild $proj.FullName /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /p:OutDir="${{ github.workspace }}\ausgabe\"
+          msbuild $proj.FullName /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /p:TargetFrameworkProfile="" /p:OutDir="${{ github.workspace }}\ausgabe\"
         shell: pwsh
       - name: Upload EXE
         uses: actions/upload-artifact@v5
