@@ -11,9 +11,12 @@ jobs:
           echo (Split-Path $msbuild) >> $env:GITHUB_PATH
         shell: pwsh
       - name: Build
-        run: msbuild PushToTalk.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.8
+        run: msbuild PushToTalk.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.8 /p:OutDir="${{ github.workspace }}\ausgabe\"
+      - name: Dateien prüfen
+        run: Get-ChildItem -Recurse -Include *.exe,*.dll
+        shell: pwsh
       - name: Upload EXE
         uses: actions/upload-artifact@v5
         with:
           name: PushToTalk-Release
-          path: '**/bin/**/*.exe'
+          path: ausgabe/
