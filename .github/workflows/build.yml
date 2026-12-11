@@ -11,7 +11,10 @@ jobs:
           echo (Split-Path $msbuild) >> $env:GITHUB_PATH
         shell: pwsh
       - name: Build
-        run: msbuild PushToTalk.sln /p:Configuration=Debug /p:TargetFrameworkVersion=v4.8 /p:OutDir="${{ github.workspace }}\ausgabe\"
+        run: |
+          $proj = Get-ChildItem -Recurse -Filter "*PushToTalk*.csproj" | Select-Object -First 1
+          msbuild $proj.FullName /p:Configuration=Release /p:Platform=x86 /p:TargetFrameworkVersion=v4.8 /p:OutDir="${{ github.workspace }}\ausgabe\"
+        shell: pwsh
       - name: Upload EXE
         uses: actions/upload-artifact@v5
         with:
