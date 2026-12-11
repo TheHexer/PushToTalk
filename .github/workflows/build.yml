@@ -10,6 +10,16 @@ jobs:
           $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
           echo (Split-Path $msbuild) >> $env:GITHUB_PATH
         shell: pwsh
+      - name: CapsLock wegschlucken
+        run: |
+          Get-ChildItem -Path PushToTalk -Recurse -Filter "*.cs" | ForEach-Object {
+            $text = Get-Content $_.FullName -Raw
+            if ($text -match "CallNextHookEx") {
+              $text = $text -replace 'return CallNextHookEx\(([^;]+)\);', 'if (nCode >= 0 && System.Runtime.InteropServices.Marshal.ReadInt32(lParam) == 0x14) return (IntPtr)1; return CallNextHookEx($1);'
+              Set-Content -Path $_.FullName -Value $text
+            }
+          }
+        shell: pwsh
       - name: Build
         run: |
           $proj = Get-ChildItem -Recurse -Filter "*PushToTalk*.csproj" | Select-Object -First 1
