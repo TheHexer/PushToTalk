@@ -4,13 +4,16 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
+        run: |
+          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
+          echo (Split-Path $msbuild) >> $env:GITHUB_PATH
+        shell: pwsh
       - name: Build
-        run: msbuild PushToTalk.sln /p:Configuration=Release
+        run: msbuild PushToTalk.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.8
       - name: Upload EXE
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: PushToTalk-Release
           path: PushToTalk/bin/Release/
