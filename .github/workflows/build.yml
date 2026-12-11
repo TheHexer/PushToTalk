@@ -16,4 +16,4 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: PushToTalk-Release
-          path: PushToTalk/bin/Release/
+          path: '**/bin/**/*.exe'
